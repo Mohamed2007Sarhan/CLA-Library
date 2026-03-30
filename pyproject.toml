@@ -1,0 +1,80 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cla-ai"
+version = "1.0.1"
+description = "Python implementation of Clean Layer Architecture for AI systems"
+readme = "README.md"
+requires-python = ">=3.9"
+
+authors = [
+  { name = "Mohamed Sarhan" }
+]
+
+license = { text = "MIT" }
+
+keywords = [
+  "AI",
+  "LLM",
+  "architecture",
+  "modular",
+  "clean-architecture",
+  "machine-learning"
+]
+
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent"
+]
+
+# ✅ dependencies الأساسية (فاضية عندك)
+dependencies = []
+
+# ✅ optional dependencies (extras)
+[project.optional-dependencies]
+
+anthropic = [
+  "anthropic>=0.25"
+]
+
+openai = [
+  "openai>=1.0"
+]
+
+huggingface = [
+  "transformers>=4.40",
+  "torch>=2.0",
+  "accelerate"
+]
+
+vector = [
+  "chromadb",
+  "sentence-transformers"
+]
+
+full = [
+  "anthropic>=0.25",
+  "openai>=1.0",
+  "transformers>=4.40",
+  "torch>=2.0",
+  "accelerate",
+  "chromadb",
+  "sentence-transformers",
+  "rdflib"
+]
+
+# ✅ setuptools config
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["cla*"]
+
+# (اختياري) تضمين ملفات إضافية زي README
+[tool.setuptools]
+include-package-data = true
